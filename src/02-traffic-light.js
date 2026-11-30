@@ -18,9 +18,28 @@
  *
  * Hint: Use a switch statement!
  *
- * @param {string} color - The traffic light signal
+ * @param {string} color - The traffic light signalye
  * @returns {string} The driving action to take
  */
 export function getTrafficAction(color) {
   // Your code here
+  let Action;
+  switch (color.trim().toLowerCase()) {
+    case "green":
+      Action = "GO";
+      break;
+    case "yellow": 
+    Action = "SLOW DOWN";
+    break;
+    case "red":
+      Action = "STOP";
+      break;
+    case "flashing red":
+      Action = "STOP AND PROCEED WITH CAUTION";
+      break;
+    default:
+      Action ="INVALID SIGNAL";
+      break;
+  }
+  return Action;
 }
