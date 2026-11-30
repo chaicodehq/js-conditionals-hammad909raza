@@ -33,6 +33,9 @@ export function calculateGrade(score, hasExtraCredit) {
   if (hasExtraCredit === true){
     score = score + 5;
   } 
+  if(score + 5 > 100){
+    return grade = "A";
+  }
   if (score >= 90 && score <=100) {
     return grade = "A";
   } else if (score >= 80 && score <= 89) {
@@ -43,8 +46,6 @@ export function calculateGrade(score, hasExtraCredit) {
     return grade ="D";
   } else if (score >= 0 && score <= 59){
     return grade ="F";
-  } else if(score + 5 > 100){
-    return grade = "A";
   }
   return grade;
 }
