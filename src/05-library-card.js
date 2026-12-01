@@ -34,4 +34,20 @@
  */
 export function canBorrowBook(memberAge, hasValidCard, overdueBooks) {
   // Your code here
+  let borrowBook = {};
+  if ((memberAge < 6 && hasValidCard === true && overdueBooks === 0 ) || (memberAge < 6 && hasValidCard === false && overdueBooks !== 0)) {
+    borrowBook = {allowed: false, message: "Too young - must be at least 6 years old" };
+  }
+  if ((memberAge >= 6 && hasValidCard === false && overdueBooks === 0) || (memberAge >= 6 && hasValidCard === false && overdueBooks !== 0)) {
+    borrowBook = { allowed: false, message: "Invalid library card - please renew at the front desk" };
+  }if (memberAge >= 6 && hasValidCard === true && overdueBooks > 0) {
+    borrowBook = { allowed: false, message: `Please return your ${overdueBooks} overdue book(s) first` };
+    console.log(borrowBook);
+  }
+  if (memberAge >= 6 && hasValidCard === true && overdueBooks === 0) {
+        borrowBook = {allowed : true, message : "You may borrow up to 3 books" };
+        console.log(borrowBook);
+  }
+  return borrowBook;
 }
+canBorrowBook(15, true , 5);
