@@ -32,4 +32,51 @@
  */
 export function calculateCoffeePrice(size, type, extras = {}) {
   // Your code here
+  let price = 0;
+  if (size !== "small" && size !== "medium" && size !== "large"){
+     return -1;
+  }
+  if (type !== "regular" && type !==  "latte" && type !== "cappuccino" && type !== "mocha"){
+    return -1;
+  }
+  switch (size) {
+    case "small":
+      price = 3.00;
+      break;
+    case "medium":
+      price = 4.00;
+      break;
+    case "large":
+      price = 5.00;
+      break;  
+    default:
+      break;
+  }
+  switch (type) {
+    case "regular":
+      price += 0.00;
+      break;
+    case "latte":
+      price += 1.00;
+      break;
+    case "cappuccino":
+      price += 1.50;
+      break;  
+    case "mocha":
+      price += 2.00; 
+      break;
+    default:
+      break;
+  }
+  if (extras.whippedCream === true) {
+    price +=  0.50;
+  }
+  if (extras.extraShot === true) {
+    price += 0.75;
+  }
+  // if(extras.whippedCream && extras.extraShot === true) {
+  //   price += 0.50 + 0.75;
+  // }
+  price = (Math.round(price * 100)/100);
+  return price;
 }
