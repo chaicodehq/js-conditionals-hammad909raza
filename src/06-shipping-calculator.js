@@ -30,4 +30,40 @@
  */
 export function calculateShipping(weight, country, orderTotal) {
   // Your code here
+  let cost = 0;
+  if (country === "US") {
+    if (weight > 0 && weight <= 1) {
+      cost = 5;
+    }
+    if (weight > 1 && weight <= 5) {
+      cost = 10;
+    }
+    if(weight > 5){
+      cost = 15;
+    }
+  }
+  if (country !== "US") {
+    if (weight > 0 && weight <= 1) {
+      cost = 15;
+    }
+    if (weight > 1 && weight <= 5) {
+      cost = 25;
+    }
+    if(weight > 5){
+      cost = 40;
+    }
+  }
+  if (country === "US" && orderTotal > 50) {
+    cost = 0;
+  }
+  if (country !== "US" && orderTotal > 100) {
+    cost = 0;
+  }
+    if (weight <= 0) {
+    cost = -1;
+  }
+  if (orderTotal < 0) {
+    cost = -1;
+  }
+  return cost;
 }
