@@ -27,4 +27,17 @@
  */
 export function calculateTax(income) {
   // Your code here
+  let tax = 0;
+  if (income === 0 || income < 0) {
+    return 0;
+  } else if (income >= 0 && income <= 10000){
+    tax = (0/100) * income;
+  } else if (income > 10000 && income <= 30000){
+    tax = (10/100) * (income - 10000);
+  } else if (income > 30000 && income <= 70000) {
+    tax = (((20/100) * (income - 30000)) + 2000);
+  } else {
+    tax = (((30/100) * (income - 70000)) + 10000);
+  }
+  return tax;
 }
