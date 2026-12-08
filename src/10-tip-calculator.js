@@ -40,15 +40,12 @@ export function calculateTip(billAmount, serviceRating) {
   if (serviceRating <= 0 || serviceRating > 5 ){
       return null;
   }
-  let total = {};
   let tipPercentage = serviceRating * 5;
   let tipAmount = ((tipPercentage/100) * billAmount);
   let totalAmount2 = billAmount + tipAmount;
-  if (serviceRating >=1 && serviceRating <= 5) {
-      return total = {
+      return {
       tipPercentage ,
       tipAmount : (Math.round(tipAmount * 100)/100) ,
       totalAmount : (Math.round(totalAmount2 * 100)/100),
     }
-  }
 }
