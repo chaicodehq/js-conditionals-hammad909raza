@@ -34,4 +34,46 @@
  */
 export function calculateParkingFee(hours, vehicleType) {
   // Your code here
+  if (hours === 0 || hours < 0) {
+    return -1;
+  }
+  if (vehicleType !== "car" && vehicleType !== "motorcycle" && vehicleType !== "bus") {
+    return -1;
+  }
+  if (!Number.isInteger(hours)) {
+    hours = Math.ceil(hours);
+  }
+  let amount;
+  let dailyMaxCar = 30;
+  let dailyMaxMotorcycle = 18;
+  let dailyMaxBus = 60;
+  if (vehicleType === "car" && hours === 1) {
+    amount = 5;
+  }
+  if (vehicleType === "car" && hours > 1) {
+    amount = (((hours * 3) + 5) - 3)  ;
+  }
+  if (vehicleType === "car" && amount >= 30) {
+    amount = dailyMaxCar;
+  }
+  if (vehicleType === "motorcycle" && hours === 1) {
+    amount = 3;
+  }
+  if (vehicleType === "motorcycle" && hours > 1) {
+    amount = (((hours * 2) + 3 )- 2);
+  }
+  if (vehicleType === "motorcycle" && amount > 18) {
+    amount = dailyMaxMotorcycle;
+  }
+  if (vehicleType === "bus" && hours === 1) {
+    amount = 10;
+  }
+  if (vehicleType === "bus" && hours > 1) {
+    amount = (((hours * 7) + 10) - 7) ;
+  }
+  if (vehicleType === "bus" && amount > 60) {
+    amount = dailyMaxBus;
+  }
+
+  return amount ;
 }
